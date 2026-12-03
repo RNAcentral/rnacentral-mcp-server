@@ -8,8 +8,9 @@ async def test_fetch_rna_description_happy_path():
     summary_text = "mmu-mir-191 is a microRNA involved in cellular regulation."
 
     def mock_get(url, **kwargs):
-        assert "litsumm/mmu-mir-191" in url
-        return MockResponse(status=200, json_data={"summary": summary_text})
+        assert url.endswith("litsumm/")
+        assert kwargs["params"] == {"urs": "mmu-mir-191"}
+        return MockResponse(status=200, json_data={"count": 1, "results": [{"summary": summary_text}]})
 
     with patch("aiohttp.ClientSession.get", side_effect=mock_get):
         result = await fetch_rna_description("mmu-mir-191")
@@ -18,9 +19,9 @@ async def test_fetch_rna_description_happy_path():
 
 
 @pytest.mark.asyncio
-async def test_fetch_rna_description_no_summary_field():
+async def test_fetch_rna_description_no_results():
     def mock_get(url, **kwargs):
-        return MockResponse(status=200, json_data={})
+        return MockResponse(status=200, json_data={"count": 0, "results": []})
 
     with patch("aiohttp.ClientSession.get", side_effect=mock_get):
         result = await fetch_rna_description("mmu-mir-191")

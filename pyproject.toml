@@ -1,9 +1,9 @@
 [project]
 name = "rnacentral-mcp-server"
-version = "0.2.1"
+version = "0.2.2"
 description = "An MCP server for RNAcentral, providing RNA sequence search, ID mapping, genomic context, and 2D structures."
 readme = "readme.md"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [{name = "Andrew Green", email = "agreen@ebi.ac.uk"}]
 keywords = ["rnacentral", "mcp", "rna", "bioinformatics", "model-context-protocol"]
